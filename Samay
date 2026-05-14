@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJI'S WATCHES | Premium Luxury Collection</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap');
+
+        :root {
+            --gold: #d4af37;
+            --dark: #0a0a0a;
+            --card-bg: #161616;
+            --cream: #fdfaf5;
+            --sale-red: #ff4757;
+            --whatsapp-green: #25D366;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--cream);
+            font-family: 'Lato', sans-serif;
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* --- STICKY ANNOUNCEMENT --- */
+        .announcement-bar {
+            background: var(--gold);
+            color: black;
+            height: 45px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.9);
+        }
+
+        .fade-wrapper { position: relative; width: 100%; height: 100%; }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            animation: crossFade 8s infinite;
+        }
+
+        .slide:nth-child(2) { animation-delay: 4s; }
+
+        @keyframes crossFade {
+            0% { opacity: 0; }
+            5% { opacity: 1; }
+            45% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        header {
+            padding: 80px 20px;
+            text-align: center;
+            background: radial-gradient(circle, #1a1a1a 0%, #0a0a0a 100%);
+            border-bottom: 1px solid #222;
+        }
+
+        .logo-svg {
+            width: 80px;
+            fill: var(--gold);
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6));
+        }
+
+        .store-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            color: var(--gold);
+            margin: 0;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+        }
+
+        /* --- PRODUCT SECTIONS --- */
+        .shop-container {
+            max-width: 1300px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .category-title {
+            text-align: center;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin: 80px 0 40px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #333;
+            display: inline-block;
+            width: 100%;
+            padding-bottom: 15px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #222;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            transition: 0.5s;
+        }
+
+        .card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--sale-red);
+            color: white;
+            padding: 5px 15px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            z-index: 5;
+        }
+
+        .img-box {
+            height: 450px;
+            background: #000;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.8s;
+        }
+
+        .card:hover .img-box img { transform: scale(1.1); }
+
+        .stock-warn { color: var(--sale-red); font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; }
+
+        .price-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .old-price { color: #666; text-decoration: line-through; font-size: 1.1rem; }
+        .new-price { color: var(--gold); font-size: 2rem; font-weight: bold; }
+
+        .buy-btn {
+            width: 100%;
+            padding: 18px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.3s;
+            letter-spacing: 2px;
+        }
+
+        .buy-btn:hover { background: var(--gold); color: black; box-shadow: 0 0 20px var(--gold); }
+
+        /* --- FLOATING WHATSAPP --- */
+        .float-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp-green);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            z-index: 9999;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .float-wa:hover { transform: scale(1.1); box-shadow: 0 0 25px var(--whatsapp-green); }
+
+        /* --- DESIGNER INFO --- */
+        .about-designer {
+            background: #080808;
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        .designer-box {
+            max-width: 700px;
+            margin: 0 auto;
+            border: 1px solid var(--gold);
+            padding: 30px;
+            background: #111;
+        }
+
+        footer {
+            padding: 80px 20px;
+            text-align: center;
+            background: #000;
+            border-top: 1px solid #222;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923252218345" class="float-wa" target="_blank">
+        <svg style="width:35px;height:35px" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.66 20.15 9.3 19.8 8.1 19.14L7.81 18.98L4.67 19.8L5.5 16.74L5.32 16.45C4.58 15.28 4.2 13.93 4.2 12.5C4.2 11.83 4.27 11.17 4.41 10.5C4.85 7.42 7.42 4.85 10.5 4.41C11 4.34 11.5 4.3 12.05 3.67Z" /></svg>
+    </a>
+
+    <div class="announcement-bar">
+        <div class="fade-wrapper">
+            <div class="slide">🔥 EID MEGA SALE - UP TO 60% OFF 🔥</div>
+            <div class="slide">🚚 FREE DELIVERY IN QUETTA | COD AVAILABLE 🚚</div>
+        </div>
+    </div>
+
+    <header>
+        <svg class="logo-svg" viewBox="0 0 24 24">
+            <path d="M5,16L3,5L8.5,10L12,4L15.5,10L21,5L19,16H5M19,19A1,1 0 0,1 18,20H6A1,1 0 0,1 5,19V18H19V19Z" />
+        </svg>
+        <h1 class="store-name">AJI'S WATCHES</h1>
+    </header>
+
+    <div class="shop-container">
+        
+        <!-- NEW ROLEX BOX SECTION -->
+        <h2 class="category-title">Premium Presentation Boxes</h2>
+        <div class="product-grid">
+            <div class="card">
+                <div class="sale-badge">NEW ARRIVAL</div>
+                <div class="img-box"><img src="https://images.unsplash.com/photo-1547996160-81dfa63595dd?auto=format&fit=crop&q=80&w=1000" alt="Rolex Presidential Box"></div>
+                <h3>Executive Velvet Box</h3>
+                <div class="price-container">
+                    <span class="old-price">Rs. 2,500</span>
+                    <span class="new-price">Rs. 1,200</span>
+                </div>
+                <button class="buy-btn" onclick="order('Executive Velvet Box', '1200')">ADD TO ORDER</button>
+            </div>
+
+            <div class="card">
+                <div class="sale-badge">LUXURY EDITION</div>
+                <div class="img-box"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=1000" alt="Rolex Collector Box"></div>
+                <h3>Collector's Heritage Box</h3>
+                <div class="price-container">
+                    <span class="old-price">Rs. 3,800</span>
+                    <span class="new-price">Rs. 1,950</span>
+                </div>
+                <button class="buy-btn" onclick="order('Collectors Heritage Box', '1950')">ADD TO ORDER</button>
+            </div>
+        </div>
+
+        <!-- ROLEX SECTION -->
+        <h2 class="category-title">Rolex Masterpieces</h2>
+        <div class="product-grid">
+            <div class="card">
+                <div class="sale-badge">SALE -50%</div>
+                <div class="img-box"><img src="ROLEX (1).webp" alt="Rolex Silver Gold"></div>
+                <h3>Datejust Silver Gold</h3>
+                <div class="price-container">
+                    <span class="old-price">Rs. 8,500</span>
+                    <span class="new-price">Rs. 3,990</span>
+                </div>
+                <p class="stock-warn">ONLY 2 LEFT</p>
+                <button class="buy-btn" onclick="order('Rolex Datejust Silver Gold', '3990')">ORDER NOW</button>
+            </div>
+
+            <div class="card">
+                <div class="sale-badge">SALE -45%</div>
+                <div class="img-box"><img src="ROLEX (2).jpg" alt="Rolex Honeycomb"></div>
+                <h3>Golden Honeycomb</h3>
+                <div class="price-container">
+                    <span class="old-price">Rs. 7,200</span>
+                    <span class="new-price">Rs. 3,800</span>
+                </div>
+                <button class="buy-btn" onclick="order('Rolex Golden Honeycomb', '3800')">ORDER NOW</button>
+            </div>
+        </div>
+
+        <!-- BESTWIN SECTION -->
+        <h2 class="category-title">Bestwin Collection</h2>
+        <div class="product-grid">
+            <div class="card">
+                <div class="sale-badge">BEST VALUE</div>
+                <div class="img-box"><img src="BESTWIN.jpg" alt="Bestwin Royal Gold"></div>
+                <h3>Royal Gold Quartz</h3>
+                <div class="price-container">
+                    <span class="old-price">Rs. 7,000</span>
+                    <span class="new-price">Rs. 3,450</span>
+                </div>
+                <button class="buy-btn" onclick="order('Bestwin Royal Gold', '3450')">ORDER NOW</button>
+            </div>
+
+            <div class="card">
+                <div class="sale-badge">FLASH SALE</div>
+                <div class="img-box"><img src="BESTWIN  (1).jpeg" alt="Bestwin Minimalist"></div>
+                <h3>Pure Steel Minimalist</h3>
+                <div class="price-container">
+                    <span class="old-price">Rs. 6,400</span>
+                    <span class="new-price">Rs. 2,950</span>
+                </div>
+                <p class="stock-warn">FAST SELLING</p>
+                <button class="buy-btn" onclick="order('Bestwin Pure Steel', '2950')">ORDER NOW</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DESIGNER INFO -->
+    <section class="about-designer">
+        <div class="designer-box">
+            <h3 style="color: var(--gold); letter-spacing: 3px;">POWERED BY AJI'S PRE DESIGN</h3>
+            <p style="font-size: 0.9rem; line-height: 1.6; color: #bbb;">
+                This exclusive store is curated by <strong>AJI'S PRE DESIGN</strong>. We blend high-end branding with the finest timepieces to bring luxury to your doorstep in Quetta and beyond.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <h3 style="color: var(--gold); letter-spacing: 5px;">AJI'S WATCHES</h3>
+        <p>WhatsApp: 0325 2218345 | Quetta, Pakistan</p>
+        <p style="font-size: 0.75rem; color: #444; margin-top: 20px;">&copy; 2026 AJI'S WATCHES | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function order(name, price) {
+            const phone = "923252218345";
+            const msg = encodeURIComponent(`Assalam o Alaikum! I want to order the ${name} for Rs. ${price}.`);
+            window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
+<!-- ... (Keep CSS and Header the same) ... -->
+
+<div class="shop-container">
+    
+    <!-- SMARTWATCH SECTION -->
+    <h2 class="category-title">Smart Tech Collection</h2>
+    <div class="product-grid">
+        <div class="card">
+            <div class="sale-badge">TECH CHOICE</div>
+            <!-- Replace with your smartwatch image -->
+            <div class="img-box"><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&q=80&w=1000" alt="Ultra Smart Watch"></div>
+            <h3>Series 9 Ultra (Clone)</h3>
+            <div class="price-container">
+                <span class="old-price">Rs. 6,500</span>
+                <span class="new-price">Rs. 3,200</span>
+            </div>
+            <p class="stock-warn">HD DISPLAY + CALLING</p>
+            <button class="buy-btn" onclick="order('Series 9 Ultra Smartwatch', '3200')">ORDER NOW</button>
+        </div>
+
+        <div class="card">
+            <div class="sale-badge">FITNESS PRO</div>
+            <!-- Replace with your smartwatch image -->
+            <div class="img-box"><img src="https://images.unsplash.com/photo-1508685096489-7aac296839e8?auto=format&fit=crop&q=80&w=1000" alt="Smart Fitness Band"></div>
+            <h3>Elegant Pro Smartwatch</h3>
+            <div class="price-container">
+                <span class="old-price">Rs. 5,000</span>
+                <span class="new-price">Rs. 2,850</span>
+            </div>
+            <p class="stock-warn">HEART RATE + SPORTS MODE</p>
+            <button class="buy-btn" onclick="order('Elegant Pro Smartwatch', '2850')">ORDER NOW</button>
+        </div>
+    </div>
+
+    <!-- ROLEX SECTION -->
+    <h2 class="category-title">Rolex Masterpieces</h2>
+    <!-- ... (Rest of the Rolex and Bestwin code) ... -->
+  <div class="shop-container">
+        
+        <!-- SMARTWATCH SECTION -->
+        <h2 class="category-title">Smart Tech Collection</h2>
+        <div class="product-grid">
+            <div class="card">
+                <div class="sale-badge">NEW ARRIVAL</div>
+                <!-- Updated with your specific file -->
+                <div class="img-box"><img src="download.jfif" alt="Series 9 Ultra"></div>
+                <h3>Series 9 Ultra (Clone)</h3>
+                <div class="price-container">
+                    <span class="old-price">Rs. 6,500</span>
+                    <span class="new-price">Rs. 3,200</span>
+                </div>
+                <p class="stock-warn">HD DISPLAY + CALLING</p>
+                <button class="buy-btn" onclick="order('Series 9 Ultra Smartwatch', '3200')">ORDER NOW</button>
+            </div>
+
+            <div class="card">
+                <div class="sale-badge">FITNESS PRO</div>
+                <div class="img-box"><img src="https://images.unsplash.com/photo-1508685096489-7aac296839e8?auto=format&fit=crop&q=80&w=1000" alt="Elegant Pro Smartwatch"></div>
+                <h3>Elegant Pro Smartwatch</h3>
+                <div class="price-container">
+                    <span class="old-price">Rs. 5,000</span>
+                    <span class="new-price">Rs. 2,850</span>
+                </div>
+                <p class="stock-warn">HEART RATE + SPORTS MODE</p>
+                <button class="buy-btn" onclick="order('Elegant Pro Smartwatch', '2850')">ORDER NOW</button>
+            </div>
+        </div>
+
+        <!-- ROLEX SECTION -->
+        <h2 class="category-title">Rolex Masterpieces</h2>
+        <div class="product-grid">
+            <div class="card">
+                <div class="sale-badge">SALE -50%</div>
+                <div class="img-box"><img src="ROLEX (1).webp" alt="Rolex Silver Gold"></div>
+                <h3>Datejust Silver Gold</h3>
+                <div class="price-container">
+                    <span class="old-price">Rs. 8,500</span>
+                    <span class="new-price">Rs. 3,990</span>
+                </div>
+                <p class="stock-warn">ONLY 2 LEFT</p>
+                <button class="buy-btn" onclick="order('Rolex Datejust Silver Gold', '3990')">ORDER NOW</button>
+            </div>
+<!-- ... (Rest of the Rolex and Bestwin code remains the same) ... -->
